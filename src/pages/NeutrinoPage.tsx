@@ -11,7 +11,7 @@ export const NeutrinoPage: React.FC = () => {
   const neutrinoPubs = publicationsData.filter((p) => p.category === 'Neutrino');
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-10">
+    <div className="mx-auto max-w-7xl px-4 pt-8 pb-12 sm:px-6 lg:px-8 space-y-10">
       <div className="space-y-3">
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           {t('大气与海洋中微子探测研究', 'Atmospheric & Deep-Sea Neutrino Detection')}
@@ -40,27 +40,27 @@ export const NeutrinoPage: React.FC = () => {
       </LazyMount>
 
       {/* Concept Overview + TRIDENT Visual */}
-      <div className="rounded-2xl glass-panel overflow-hidden">
-        <div className="w-full bg-slate-950 flex justify-center">
+      <div className="rounded-2xl glass-panel overflow-hidden md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <div className="bg-slate-950">
           <img
             src="./gallery/trident-official-2.png"
             alt="海铃计划（TRIDENT）深海中微子望远镜阵列概念图"
             loading="lazy"
             decoding="async"
-            className="w-full max-h-[520px] object-contain"
+            className="block h-auto w-full"
           />
         </div>
-        <div className="p-6 sm:p-8 border-t border-slate-200 dark:border-slate-800">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-            <div className="md:col-span-8 space-y-2">
+        <div className="flex items-center p-6 sm:p-8 lg:p-12">
+          <div className="space-y-6">
+            <div className="space-y-3">
               <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-xs font-medium">
                 <Compass className="h-4 w-4" />
                 <span>{t('方向性探测模拟', 'Directional Sensitivity')}</span>
               </div>
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+              <h2 className="text-xl lg:text-2xl font-bold text-slate-900 dark:text-white">
                 {t('深海水体切伦科夫定向观测', 'Deep-Seawater Cherenkov Directivity')}
               </h2>
-              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                 {t(
                   '依托高透明度深海环境与天然宇宙线屏蔽，通过切伦科夫光锥与反冲轻子角分布重建中微子入射方向与能量，开展大气中微子振荡与海洋中微子定向探测模拟研究。',
                   'Leveraging natural cosmic-ray shielding and optical clarity in the deep ocean to reconstruct neutrino directions and energies for atmospheric neutrino oscillation and deep-sea directional detection studies.'
@@ -68,7 +68,7 @@ export const NeutrinoPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="md:col-span-4 md:border-l md:border-slate-200 dark:md:border-slate-800 md:pl-6 space-y-1.5">
+            <div className="border-t border-slate-200 dark:border-slate-800 pt-6 space-y-1.5">
               <div className="text-xs font-semibold text-slate-900 dark:text-white">
                 {t('后续更新计划', 'Upcoming Additions')}
               </div>
@@ -94,7 +94,7 @@ export const NeutrinoPage: React.FC = () => {
             {neutrinoPubs.map((pub) => (
               <div key={pub.id} className="p-4 sm:p-5">
                 <div className="font-semibold text-slate-900 dark:text-white text-sm sm:text-base">{pub.title}</div>
-                <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">{pub.authors}</div>
+                <div className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">{pub.authors}</div>
                 <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-600 dark:text-slate-300">
                   <span>{pub.journal}</span>
                   {pub.doi && (
@@ -102,7 +102,7 @@ export const NeutrinoPage: React.FC = () => {
                       href={`https://doi.org/${pub.doi}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[11px] text-[#660874] dark:text-purple-300 hover:underline"
+                      className="inline-flex items-center gap-1 py-1 text-xs text-[#660874] dark:text-purple-300 hover:underline"
                     >
                       <span>DOI: {pub.doi}</span>
                       <ExternalLink className="h-3 w-3" />
