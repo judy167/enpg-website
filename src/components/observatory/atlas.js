@@ -654,7 +654,7 @@ export function startAtlas(layer, bitmap, lang) {
         ]
       : [t('概况', 'Overview'), t('新闻', 'News (ZH)')];
     if (hasTabs) station.classList.add('current-project');
-    station.innerHTML = `<div class="dossier">${detail(a)}${hasTabs ? `<div class="dot-tabs" role="tablist" aria-label="${t('实验资料', 'Experiment')}">${names.map((name, i) => `<button role="tab" id="nu-tab-${i}" aria-controls="nu-sheet" title="${name}" aria-label="${name}" data-nu-page="${i}"><i></i></button>`).join('')}</div>` : ''}</div><div class="nu-scroll" tabindex="0" role="region" aria-label="${t('实验资料正文', 'Experiment details')}"><div hidden id="refError" role="alert">无法打开链接</div><div id="nu-sheet" ${hasTabs ? 'role="tabpanel"' : ''}></div></div>`;
+    station.innerHTML = `<div class="dossier">${detail(a)}${hasTabs ? `<div class="station-tabs" role="tablist" aria-label="${t('实验资料', 'Experiment')}">${names.map((name, i) => `<button role="tab" id="nu-tab-${i}" aria-controls="nu-sheet" data-nu-page="${i}">${name}</button>`).join('')}</div>` : ''}</div><div class="nu-scroll" tabindex="0" role="region" aria-label="${t('实验资料正文', 'Experiment details')}"><div hidden id="refError" role="alert">无法打开链接</div><div id="nu-sheet" ${hasTabs ? 'role="tabpanel"' : ''}></div></div>`;
     const scroller = $('.nu-scroll'),
       meta = Array.from(station.querySelectorAll('.credit,.place,.position'));
     if (hasTabs) {
@@ -694,14 +694,8 @@ export function startAtlas(layer, bitmap, lang) {
         'beforeend',
         `<div class="geo-stack"><span class="geo-site">${safe(a.place)}</span>${a.lat == null ? '' : `<span class="geo-coord">${safe(coords(a).replace('　', '  '))}</span>`}</div>`,
       );
-      const site = row.querySelector('.geo-site');
-      site.onpointerenter = () => {
-        if (site.scrollWidth > site.clientWidth) site.title = a.place;
-        else site.removeAttribute('title');
-      };
-      site.onpointerleave = () => site.removeAttribute('title');
       meta.forEach((el) => el.remove());
-      station.querySelector('.dossier').append(compact);
+      station.querySelector('.station-tabs').before(compact);
     }
     const sheet = $('#nu-sheet'),
       tabs = Array.from(station.querySelectorAll('[role=tab]'));
@@ -746,6 +740,13 @@ export function startAtlas(layer, bitmap, lang) {
           });
       }
       scroller.scrollTop = 0;
+      // On short screens the whole station scrolls: bring the tabs back to its top edge.
+      if (hasTabs)
+        station.scrollTop += Math.min(
+          0,
+          tabs[index].parentElement.getBoundingClientRect().top -
+            station.getBoundingClientRect().top,
+        );
       if (!reduced.matches)
         sheet.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
     }
@@ -770,16 +771,17 @@ export function startAtlas(layer, bitmap, lang) {
     // Drag on non-interactive content, leaving native touch, links and rotation alone.
     let pan = null;
     scroller.onpointerdown = (e) => {
+      const target = getComputedStyle(scroller).overflowY === 'visible' ? station : scroller;
       if (
         e.pointerType !== 'mouse' ||
         e.button ||
         e.shiftKey ||
         e.target.closest('button,a,input,select,canvas,summary') ||
-        scroller.scrollHeight <= scroller.clientHeight ||
-        e.clientX >= scroller.getBoundingClientRect().left + scroller.clientWidth
+        target.scrollHeight <= target.clientHeight ||
+        e.clientX >= target.getBoundingClientRect().left + target.clientWidth
       )
         return;
-      pan = [e.clientY, scroller.scrollTop];
+      pan = [e.clientY, target.scrollTop, target];
     };
     scroller.onpointermove = (e) => {
       if (!pan || !(e.buttons & 1)) {
@@ -789,7 +791,7 @@ export function startAtlas(layer, bitmap, lang) {
       const dy = e.clientY - pan[0];
       if (!scroller.hasPointerCapture(e.pointerId) && abs(dy) < 4) return;
       scroller.setPointerCapture(e.pointerId);
-      scroller.scrollTop = pan[1] - dy;
+      pan[2].scrollTop = pan[1] - dy;
     };
     scroller.onpointerup =
       scroller.onlostpointercapture =
