@@ -1627,46 +1627,12 @@ main {
 }
 .dossier .stamp {
   min-height: 22px;
-  padding-right: 74px;
 }
 .dossier .identity > div {
   flex: 1;
 }
 .dossier .identity {
   margin-bottom: 12px;
-}
-.dot-tabs {
-  position: absolute;
-  top: -4px;
-  right: -5px;
-  display: flex;
-}
-.dot-tabs button {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  min-height: 30px;
-  padding: 0;
-  background: none;
-}
-.dot-tabs i {
-  display: block;
-  width: 7px;
-  height: 7px;
-  border-radius: 10px;
-  background: #7492b4;
-  transition:
-    transform 0.18s,
-    background 0.18s;
-}
-.dot-tabs button:hover i {
-  transform: scale(1.35);
-  background: var(--ink);
-}
-.dot-tabs [aria-selected='true'] i {
-  background: var(--water);
-  transform: scale(1.42);
-  box-shadow: 0 0 8px #45c5ff62;
 }
 #nu-sheet {
   color: var(--copy);
@@ -1942,26 +1908,6 @@ main {
   }
 }
 
-#card .dot-tabs button {
-  --tab: #60bbff;
-}
-#card .dot-tabs button:nth-child(2) {
-  --tab: #ba99ff;
-}
-#card .dot-tabs button:nth-child(3) {
-  --tab: #5ddca9;
-}
-#card .dot-tabs button i {
-  background: var(--tab);
-  opacity: 0.8;
-  box-shadow: none;
-}
-#card .dot-tabs [aria-selected='true'] i {
-  opacity: 1;
-  outline: 1px solid var(--tab);
-  outline-offset: 2px;
-  transform: scale(1.15);
-}
 #card .nu-goals {
   margin: 4px 0 14px;
   padding-left: 17px;
@@ -2137,20 +2083,7 @@ main {
   background: var(--tint);
 }
 
-#card .dot-tabs button:nth-child(2) {
-  --tab: #ffbd72;
-}
-#card .dot-tabs button:nth-child(3) {
-  --tab: #ba99ff;
-}
-#card .dot-tabs button:nth-child(4) {
-  --tab: #5ddca9;
-}
-#card .dot-tabs button {
-  width: 23px;
-}
 #card .station.current-project .stamp {
-  padding-right: 88px;
   white-space: nowrap;
 }
 #card .station.current-project .identity {
@@ -2242,9 +2175,6 @@ main {
 }
 #card .compact-meta:empty {
   display: none;
-}
-#card .current-project .dot-tabs {
-  right: 0;
 }
 #card .current-project .stamp {
   min-height: 26px;
