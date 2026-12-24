@@ -404,8 +404,8 @@ export const NeutrinoCherenkovCanvas: React.FC = () => {
   return (
     <div ref={containerRef} className="rounded-2xl glass-panel overflow-hidden bg-white dark:bg-[#040812] flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 px-4 py-3 bg-slate-50 dark:bg-slate-900">
-        <div className="flex items-center gap-2 text-xs font-mono text-slate-700 dark:text-slate-300">
-          <Radio className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+        <div className="flex min-w-0 items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+          <Radio className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
           <span>
             {t(
               '深海中微子切伦科夫光锥实时动态模拟（点击画布触发新事例）',
@@ -426,19 +426,21 @@ export const NeutrinoCherenkovCanvas: React.FC = () => {
         </div>
       </div>
 
-      <div className="relative w-full h-[380px] sm:h-[430px] cursor-pointer" onClick={() => triggerRef.current?.()}>
-        <canvas ref={canvasRef} className="block h-full w-full" />
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-slate-800 bg-slate-950 px-4 py-2.5 text-xs font-mono text-slate-200">
+        <span className="text-cyan-300 font-semibold">DEEP-SEA ARRAY · -3500 m</span>
+        <span className="tabular-nums">E_ν ≈ {hud.energy} · θ_zenith ≈ {hud.zenith}</span>
+        <span className="tabular-nums">DOM Triggered: <span className="text-amber-300 font-bold">{hud.hits}</span></span>
+      </div>
 
-        {/* Data HUD Overlay */}
-        <div className="pointer-events-none absolute top-3 left-3 rounded-lg bg-slate-950/90 border border-slate-700 px-3 py-2 text-[11px] font-mono text-slate-200 space-y-0.5">
-          <div className="text-cyan-300 font-semibold">DEEP-SEA ARRAY · -3500 m</div>
-          <div>E_ν ≈ {hud.energy} · θ_zenith ≈ {hud.zenith}</div>
-          <div>DOM Triggered: <span className="text-amber-300 font-bold">{hud.hits}</span></div>
-        </div>
+      <div
+        className="relative w-full h-[380px] sm:h-[430px] [:fullscreen>&]:h-auto [:fullscreen>&]:min-h-0 [:fullscreen>&]:flex-1 cursor-pointer bg-[#030b1c]"
+        onClick={() => triggerRef.current?.()}
+      >
+        <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" />
+      </div>
 
-        <div className="pointer-events-none absolute bottom-3 right-3 rounded-lg bg-slate-950/90 border border-slate-800 px-2.5 py-1 text-[10px] font-mono text-slate-300">
-          {t('颜色编码：青 → 紫 → 金 表示切伦科夫光子到达时间序列', 'Color coding: Cyan → Purple → Gold = Cherenkov Photon Arrival Time')}
-        </div>
+      <div className="border-t border-slate-800 bg-slate-950 px-4 py-2.5 text-xs text-slate-300">
+        {t('颜色编码：青 → 紫 → 金 表示切伦科夫光子到达时间序列', 'Color coding: Cyan → Purple → Gold = Cherenkov Photon Arrival Time')}
       </div>
     </div>
   );
