@@ -213,3 +213,11 @@
     width: clamp(360px, 32%, 420px);
   }
 }
+@media (max-height: 560px) {
+  #shell #card .station {
+    overflow-y: auto;
+  }
+  #shell #card .nu-scroll {
+    flex: 1 0 180px;
+  }
+}
