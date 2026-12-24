@@ -740,6 +740,13 @@ export function startAtlas(layer, bitmap, lang) {
           });
       }
       scroller.scrollTop = 0;
+      // On short screens the whole station scrolls: bring the tabs back to its top edge.
+      if (hasTabs)
+        station.scrollTop += Math.min(
+          0,
+          tabs[index].parentElement.getBoundingClientRect().top -
+            station.getBoundingClientRect().top,
+        );
       if (!reduced.matches)
         sheet.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
     }
