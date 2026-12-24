@@ -771,16 +771,17 @@ export function startAtlas(layer, bitmap, lang) {
     // Drag on non-interactive content, leaving native touch, links and rotation alone.
     let pan = null;
     scroller.onpointerdown = (e) => {
+      const target = getComputedStyle(scroller).overflowY === 'visible' ? station : scroller;
       if (
         e.pointerType !== 'mouse' ||
         e.button ||
         e.shiftKey ||
         e.target.closest('button,a,input,select,canvas,summary') ||
-        scroller.scrollHeight <= scroller.clientHeight ||
-        e.clientX >= scroller.getBoundingClientRect().left + scroller.clientWidth
+        target.scrollHeight <= target.clientHeight ||
+        e.clientX >= target.getBoundingClientRect().left + target.clientWidth
       )
         return;
-      pan = [e.clientY, scroller.scrollTop];
+      pan = [e.clientY, target.scrollTop, target];
     };
     scroller.onpointermove = (e) => {
       if (!pan || !(e.buttons & 1)) {
@@ -790,7 +791,7 @@ export function startAtlas(layer, bitmap, lang) {
       const dy = e.clientY - pan[0];
       if (!scroller.hasPointerCapture(e.pointerId) && abs(dy) < 4) return;
       scroller.setPointerCapture(e.pointerId);
-      scroller.scrollTop = pan[1] - dy;
+      pan[2].scrollTop = pan[1] - dy;
     };
     scroller.onpointerup =
       scroller.onlostpointercapture =
