@@ -218,6 +218,12 @@
     overflow-y: auto;
   }
   #shell #card .nu-scroll {
-    flex: 1 0 180px;
+    flex: 1 0 auto;
+    overflow: visible;
+    overscroll-behavior: auto;
+    touch-action: pan-y;
+  }
+  #shell #card .nu-scroll:has(.ice-demo) {
+    flex-basis: 260px;
   }
 }
